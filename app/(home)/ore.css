@@ -1,0 +1,77 @@
+/* Ore & Opal brand layer for the landing. Everything is scoped under .ore so the older
+   inner pages, which still run on the Tailwind theme, are untouched. */
+.ore{
+  --pit:#0F0E0E; --steel:#1D1C1C; --slag:#2E2C2C; --grey:#B9BCC0; --ash:#ECEBE7;
+  --molten:#FF4610; --molten-hi:#FF6A3D; --molten-lo:#D93A0A;
+  --forge:linear-gradient(115deg,#C9CBCE 0%,#CDBFB9 38%,#E98F6E 70%,#FF4610 100%);
+  --opal:linear-gradient(115deg,#6E5BFF 0%,#3D8BFF 32%,#2FD3C0 55%,#FF7AC6 80%,#FFB36B 100%);
+  --on-dark:#F4F3F0; --on-dark-2:#9A9DA2; --on-light:#141313; --on-light-2:#55575B;
+  --display:var(--f-display),"Arial Narrow",Impact,sans-serif;
+  --stencil:var(--f-stencil),var(--f-display),"Arial Narrow",sans-serif;
+  --precious:var(--f-serif),Didot,Georgia,serif;
+  --text:var(--f-text),system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:var(--f-mono),ui-monospace,Consolas,monospace;
+  --cut-s:8px; --cut-m:16px; --cut-l:32px;
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:160ms; --t-med:280ms; --t-slow:520ms;
+  --wrap:1240px; --head:76px;
+  color-scheme:dark; background:var(--pit); color:var(--on-dark); min-height:100vh;
+  font:17px/1.55 var(--text); overflow-x:clip;
+}
+.ore *{min-width:0}
+/* the page scrollbar: a thin molten slider on the pit */
+html:has(.ore){scroll-padding-top:0;background:#0F0E0E;scrollbar-width:thin;scrollbar-color:#FF4610 #0F0E0E}
+.ore img{max-width:100%;display:block}
+.ore a{color:inherit}
+.ore :is(h1,h2,h3){margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.92;text-wrap:balance}
+.ore h1{font-size:clamp(56px,9.4vw,150px)}
+.ore h2{font-size:clamp(40px,5.2vw,72px)}
+.ore h3{font-size:clamp(24px,2.2vw,30px);line-height:1}
+.ore p{margin:0;text-wrap:pretty}
+.ore :focus-visible{outline:2px solid var(--molten);outline-offset:3px}
+.ore ::selection{background:var(--molten);color:var(--on-light)}
+
+.ore .precious{font-family:var(--precious);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.ore .mono{font-family:var(--mono);font-size:13px;line-height:1.45;letter-spacing:.02em}
+.ore .muted{color:var(--on-dark-2)}
+.ore .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--molten);color:var(--on-light);padding:12px 16px;font-weight:600}
+.ore .skip:focus{top:12px}
+.ore .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--on-dark-2)}
+.ore .eyebrow::before{content:"";width:10px;height:10px;background:var(--molten);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.ore .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ore .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:max(20px,4vw)}
+@media(min-width:1320px){.ore .wrap{padding-inline:0}}
+.ore .band{padding-block:clamp(64px,9vw,128px);position:relative}
+.ore .ground-pit{background:var(--pit);color:var(--on-dark)}
+.ore .ground-steel{background:var(--steel);color:var(--on-dark)}
+.ore .ground-ash{background:var(--ash);color:var(--on-light);color-scheme:light}
+.ore .ground-molten{background:var(--molten);color:var(--on-light);color-scheme:light}
+.ore :is(.ground-ash,.ground-molten) .muted{color:var(--on-light-2)}
+.ore .ground-molten .muted{color:#3A1407}
+/* a section that holds the whole screen while you read it */
+.ore .full{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+/* pinned sections: the stage holds the screen while its section scrolls past; the next section slides up over it */
+.ore .pin{position:relative;height:calc((var(--steps) + 2) * 100svh)}
+.ore .pin + *{margin-top:-100svh}
+.ore .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  padding-block:calc(var(--head) + 2svh) 5svh;transform-origin:50% 0}
+.ore .stage>.col{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0}
+.ore .stage-shade{position:absolute;inset:0;z-index:20;background:#000;pointer-events:none}
+@media(max-width:900px){
+  .ore .pin-soft{height:auto}
+  .ore .pin-soft + *{margin-top:0}
+  .ore .pin-soft>.stage{position:relative;height:auto;min-height:100svh}
+}
+.ore .head-row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px;margin-bottom:clamp(32px,4vw,56px)}
+.ore .head-row p{max-width:44ch}
+.ore .cut{--c:var(--cut-m);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.ore .cut-l{--c:var(--cut-l)}
+.ore .link{font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size var(--t-med) var(--ease)}
+.ore .link:hover{background-size:100% 1.5px}
+
+.ore .wordmark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.ore .wordmark b{font:800 28px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+
+@media (prefers-reduced-motion:reduce){
+  .ore *,.ore *::before,.ore *::after{animation:none!important;transition:none!important}
+}

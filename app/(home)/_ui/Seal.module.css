@@ -1,0 +1,4 @@
+.seal{width:112px;height:112px;display:grid;place-items:center;position:relative;color:var(--on-dark);text-decoration:none;border-radius:50%}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.6s var(--ease)}
+.seal:hover svg,.seal:focus-visible svg{transform:rotate(180deg)}
+.seal i{width:8px;height:8px;background:var(--molten);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}

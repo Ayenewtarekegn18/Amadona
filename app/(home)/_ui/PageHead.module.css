@@ -1,0 +1,9 @@
+.head{position:relative;padding:calc(var(--head) + clamp(48px,9vh,104px)) 0 clamp(48px,7vh,88px);overflow:hidden}
+.head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--molten)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
+.copy{display:grid;gap:20px}
+.title{font-size:clamp(64px,11vw,176px)!important;line-height:.84!important}
+.title :global(.precious){font-size:1.02em}
+.lede{max-width:48ch;font-size:clamp(17px,1.3vw,20px);color:#D6D5D1}
+.aside{min-width:min(100%,320px)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.title{font-size:clamp(52px,16vw,96px)!important}}

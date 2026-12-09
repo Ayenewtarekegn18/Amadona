@@ -1,0 +1,46 @@
+/* hero layers: glow (0) < back lines (0) < stone (1) < front line (2) < copy and actions (3) */
+:global(.ore) .hero:global(.stage){isolation:isolate;padding:var(--head) 0 0;justify-content:stretch}
+.glow{position:absolute;left:50%;top:50%;width:min(64vw,820px);aspect-ratio:1;translate:-50% -50%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,#6E5BFF2e,#2FD3C012 45%,#0000 70%)}
+
+.stone{position:absolute;left:50%;top:53%;width:min(22vw,34svh,380px);translate:-50% -50%;z-index:1;perspective:900px;pointer-events:none}
+.tilt{animation:float 7s ease-in-out infinite;filter:drop-shadow(0 30px 50px #000c) drop-shadow(0 0 60px #3D8BFF30)}
+.tilt img{width:100%;height:auto}
+@keyframes float{50%{translate:0 -12px}}
+
+.grid{position:static;flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;
+  gap:24px 48px;padding-block:clamp(24px,4vh,48px) clamp(28px,5vh,56px)}
+.stats{grid-column:1/-1;display:flex;gap:clamp(32px,5vw,72px);position:relative;z-index:3}
+.stat b{display:block;font:800 clamp(40px,4.4vw,60px)/.9 var(--display)}
+.stat span{display:block;margin-top:6px;font-size:15px;color:var(--on-dark-2);max-width:18ch}
+
+.title{grid-column:1/-1;align-self:center;display:grid;font-size:clamp(56px,min(10.4vw,17svh),168px)!important;line-height:.88!important}
+.title>span{position:relative;display:block}
+.l1{z-index:0;justify-self:start}
+.l2{z-index:2;justify-self:start;padding-left:clamp(40px,10vw,160px)}
+.l3{z-index:0;justify-self:end}
+.l2 :global(.precious){font-size:1.04em}
+
+.lede{grid-column:1;grid-row:3;max-width:44ch;align-self:end;position:relative;z-index:3;color:var(--on-dark);text-shadow:0 2px 18px #000}
+.seal{display:none}
+.act{grid-column:2;grid-row:3;align-self:end;position:relative;z-index:3}
+
+@media(min-width:1101px){
+  .grid{grid-template-columns:auto 1fr auto}
+  .lede{grid-column:2;justify-self:start}
+  .seal{display:block;grid-column:1;grid-row:3;position:relative;z-index:3}
+  .act{grid-column:3}
+}
+
+/* phone: headline, then the stone, then the copy */
+@media(max-width:900px){
+  .grid{display:flex;flex-direction:column;gap:0;padding-block:28px 44px}
+  .stats{order:1;margin-bottom:28px}
+  .title{order:2;font-size:clamp(48px,15vw,88px)!important}
+  .l2{padding-left:0}.l3{justify-self:start}
+  .stone{position:relative;left:auto;top:auto;translate:none;order:3;width:min(78vw,380px);margin:8px auto 20px}
+  .glow{top:58%}
+  .lede{order:4}
+  .act{order:5;margin-top:24px}
+  .act>*{width:100%}
+}

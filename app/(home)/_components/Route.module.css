@@ -1,0 +1,23 @@
+/* The route across a whole screen: a slag line with the molten fill drawn by scroll, four stops with big numbers. */
+.route{list-style:none;margin:clamp(24px,6svh,72px) 0 0;padding:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;position:relative}
+.route::before,.fill{content:"";position:absolute;top:10px;left:0;right:0;height:2px;background:var(--slag)}
+.fill{display:block;background:var(--molten);transform-origin:left}
+.stop{position:relative;display:grid;gap:14px;align-content:start}
+.stop::before{content:"";position:absolute;top:-44px;left:0;width:16px;height:16px;background:var(--molten);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.no{font:800 clamp(64px,8vw,128px)/.8 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--molten-hi)}
+.stop h3{font-size:clamp(26px,2.6vw,40px)}
+.stop p{color:var(--on-dark-2);max-width:28ch;font-size:clamp(16px,1.2vw,19px)}
+
+@media(max-width:1000px){
+  .route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px;margin-top:8px}
+  .route::before,.fill{display:none!important}
+  .stop::before{display:none}
+  .no{font-size:56px}
+}
+@media(max-width:560px){
+  .route{grid-template-columns:1fr;row-gap:22px;padding-top:0}
+  .stop{grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px}
+  .no{grid-row:span 2;font-size:44px}
+  .stop h3{font-size:24px}
+  .stop p{font-size:15px}
+}
