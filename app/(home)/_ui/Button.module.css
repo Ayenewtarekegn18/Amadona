@@ -1,0 +1,26 @@
+/* The cut button. Background lives in ::before so the focus ring (::after) can follow the chamfer. */
+.btn{--bg:var(--molten);--bg-hi:var(--molten-hi);--fg:var(--on-light);--ring:var(--on-dark);--c:var(--cut-s);
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:48px;padding:0 6px 0 20px;border:0;border-radius:0;background:none;color:var(--fg);
+  font:600 16px/1 var(--text);text-decoration:none;cursor:pointer;transition:transform var(--t-fast) var(--ease)}
+.btn::before,.btn::after{content:"";position:absolute;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.btn::before{inset:0;z-index:-1;background:var(--bg);transition:background var(--t-fast) var(--ease)}
+.btn::after{inset:-4px;z-index:-2;background:var(--ring);opacity:0}
+/* links inside .ore inherit colour; a button keeps its own */
+:global(.ore) .btn{color:var(--fg)}
+.btn:focus-visible{outline:none}
+.btn:focus-visible::after{opacity:1}
+.btn:hover::before{background:var(--bg-hi)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{--bg:var(--slag);--bg-hi:var(--slag);--fg:var(--on-dark-2);cursor:progress}
+
+.slot{--k:6px;display:grid;place-items:center;width:36px;height:36px;background:var(--on-light);color:var(--molten);
+  clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k));
+  transition:transform var(--t-fast) var(--ease)}
+.btn:hover .slot{transform:translateX(2px)}
+.slot svg{width:18px;height:18px}
+
+.steel{--bg:var(--steel);--bg-hi:var(--slag);--fg:var(--on-dark)}
+.steel .slot{background:var(--molten);color:var(--on-light)}
+.onLight{--ring:var(--on-light)}
+.wide{width:100%}

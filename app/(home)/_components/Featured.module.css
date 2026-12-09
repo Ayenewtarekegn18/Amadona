@@ -1,0 +1,48 @@
+﻿/* The expanding strip: dark cut plates on ash; the open one takes most of the row. */
+.strip{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex:1;min-height:0;max-height:680px}
+.card{--c:var(--cut-m);position:relative;flex:1 1 0;overflow:hidden;background:var(--steel);color:var(--on-dark);
+  clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+
+.photo{object-fit:cover;opacity:.22;filter:grayscale(.85) brightness(.7);transform:scale(1.08);
+  transition:opacity var(--t-slow) var(--ease),filter var(--t-slow) var(--ease),transform 900ms var(--ease)}
+.card:hover .photo{opacity:.4}
+.card[data-open=true] .photo{opacity:1;filter:none;transform:none}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity var(--t-slow);
+  background:linear-gradient(180deg,#0000 30%,#0F0E0Eb3 55%,#0F0E0Ef5 100%)}
+.card[data-open=true]::after{opacity:1}
+/* the cut corner glints molten on the open plate; opal on gems */
+.card::before{content:"";position:absolute;left:0;top:0;width:calc(var(--c) + 12px);height:calc(var(--c) + 12px);z-index:2;
+  background:var(--slag);clip-path:polygon(0 0,100% 0,0 100%);transition:background var(--t-med)}
+.card[data-open=true]::before{background:var(--molten)}
+.card[data-open=true][data-kind=gem]::before{background:var(--opal)}
+
+.tab{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:28px 0 24px;border:0;border-radius:0;background:none;color:inherit;cursor:pointer;text-align:left}
+.tab:focus-visible{outline:2px solid var(--molten);outline-offset:-6px}
+.no{font:500 13px var(--mono);color:var(--on-dark-2)}
+.name{writing-mode:vertical-rl;rotate:180deg;font:800 clamp(22px,2vw,30px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.card[data-open=true] .tab{inset:0 auto auto 0;padding:24px 28px}
+.card[data-open=true] .name{display:none}
+
+.body{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:10px;padding:clamp(20px,2.4vw,32px);max-width:560px;
+}
+.kind{display:inline-flex;align-items:center;gap:8px;color:var(--on-dark-2)}
+.kind::before{content:"";width:8px;height:8px;background:var(--grey);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.card[data-kind=gem] .kind::before{background:var(--opal)}
+.body h3{font-size:clamp(36px,3.6vw,56px)!important}
+.body p{color:#D6D5D1;max-width:40ch}
+.plate{display:flex;gap:14px;margin:0;font:13px/1.45 var(--mono)}
+.plate dt{color:var(--on-dark-2)}.plate dd{margin:0}
+.ask{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 0;font-weight:600;text-decoration:none;color:var(--on-dark)}
+.ask svg{width:16px;height:16px;color:var(--molten-hi);transition:transform var(--t-fast) var(--ease)}
+.ask:hover svg{transform:translateX(3px)}
+.count{margin-top:14px;color:var(--on-light-2);text-align:right}
+
+/* phone: the strip stands up; closed plates are bars, the open one is a tall card */
+@media(max-width:900px){
+  .strip{flex-direction:column;gap:8px;max-height:none}
+  .card{min-height:52px}
+  .tab{flex-direction:row;justify-content:flex-start;gap:16px;padding:0 24px}
+  .name{writing-mode:horizontal-tb;rotate:none}
+  .card[data-open=true] .tab{padding:20px 24px;height:auto}
+}
